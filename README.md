@@ -1,5 +1,6 @@
 # 🌌 Visuals AI — Ultimate System Design Visualizer SaaS
 
+[![Live Demo](https://img.shields.io/badge/Demo-Live%20Website-blue?style=for-the-badge&logo=googlechrome&logoColor=white)](https://rishisharma029.github.io/visuals-ai-system-design-visualizer/)
 [![Next.js Version](https://img.shields.io/badge/Next.js-16.2.7-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![React Flow](https://img.shields.io/badge/React%20Flow-11.11.4-FF4081?style=for-the-badge&logo=react&logoColor=white)](https://reactflow.dev/)
 [![Zustand](https://img.shields.io/badge/Zustand-5.0.14-8A2BE2?style=for-the-badge)](https://github.com/pmndrs/zustand)
@@ -7,7 +8,10 @@
 [![Prisma Version](https://img.shields.io/badge/Prisma-7.8.0-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://prisma.io/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
+🚀 **[Try the Live Demo!](https://rishisharma029.github.io/visuals-ai-system-design-visualizer/)**
+
 **Visuals AI** is a world-class, production-grade System Design Visualizer SaaS combining the collaborative canvas simplicity of Excalidraw, the utility of draw.io/Lucidchart, and the intelligence of AI-native architecture generators. It empowers architects, developers, and interviewees to design, simulate, analyze, and estimate the cost of distributed systems in real time.
+
 
 ---
 
