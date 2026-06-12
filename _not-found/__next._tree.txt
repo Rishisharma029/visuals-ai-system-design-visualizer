@@ -1,0 +1,2 @@
+:HL["/visuals-ai-system-design-visualizer/_next/static/chunks/15_93k1-eyr4c.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"Tpl5HS2gbdJsT_Ygv3XTa"}
