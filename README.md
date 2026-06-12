@@ -15,42 +15,8 @@
 
 Below is the conceptual architecture of **Visuals AI**, highlighting how the interactive canvas, store layers, offline proxies, and external services interact:
 
-```mermaid
-graph TD
-    %% Styling definitions
-    classDef client fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#f8fafc;
-    classDef store fill:#311042,stroke:#a855f7,stroke-width:2px,color:#f8fafc;
-    classDef engine fill:#111827,stroke:#10b981,stroke-width:2px,color:#f8fafc;
-    classDef db fill:#0f172a,stroke:#eab308,stroke-width:2px,color:#f8fafc;
-    classDef external fill:#1c1917,stroke:#f43f5e,stroke-width:2px,color:#f8fafc;
+![System Architecture Flowchart](https://mermaid.ink/img/eyJjb2RlIjoiZ3JhcGggVERcbiAgICBjbGFzc0RlZiBjbGllbnQgZmlsbDojMWUyOTNiLHN0cm9rZTojM2I4MmY2LHN0cm9rZS13aWR0aDoycHgsY29sb3I6I2Y4ZmFmYztcbiAgICBjbGFzc0RlZiBzdG9yZSBmaWxsOiMzMTEwNDIsc3Ryb2tlOiNhODU1Zjcsc3Ryb2tlLXdpZHRoOjJweCxjb2xvcjojZjhmYWZjO1xuICAgIGNsYXNzRGVmIGVuZ2luZSBmaWxsOiMxMTE4Mjcsc3Ryb2tlOiMxMGI5ODEsc3Ryb2tlLXdpZHRoOjJweCxjb2xvcjojZjhmYWZjO1xuICAgIGNsYXNzRGVmIGRiIGZpbGw6IzBmMTcyYSxzdHJva2U6I2VhYjMwOCxzdHJva2Utd2lkdGg6MnB4LGNvbG9yOiNmOGZhZmM7XG4gICAgY2xhc3NEZWYgZXh0ZXJuYWwgZmlsbDojMWMxOTE3LHN0cm9rZTojZjQzZjVlLHN0cm9rZS13aWR0aDoycHgsY29sb3I6I2Y4ZmFmYztcblxuICAgIFVzZXJbQnJvd3NlciBDbGllbnQgLyBVSV06OjpjbGllbnRcbiAgICBDYW52YXNbUmVhY3QgRmxvdyBXb3Jrc3BhY2VdOjo6Y2xpZW50XG4gICAgWnVzdGFuZFN0b3JlWyhadXN0YW5kIFN0YXRlIFN0b3JlKV06OjpzdG9yZVxuICAgIEF1dG9MYXlvdXRbRGFncmUgQXV0by1MYXlvdXQgSG9va106OjplbmdpbmVcbiAgICBTaW1FbmdpbmVbVHJhZmZpYyAmIENoYW9zIFNpbXVsYXRpb25dOjo6ZW5naW5lXG4gICAgQ29zdEVzdGltYXRvcltBV1MvR0NQL0F6dXJlIENvc3QgRXZhbHVhdG9yXTo6OmVuZ2luZVxuICAgIEFJRW5naW5lW0FJIENvcGlsb3QgJiBBZ2VudHMgRW5naW5lXTo6OmVuZ2luZVxuICAgIFByaXNtYVByb3h5W1ByaXNtYSB2NyBDb25uZWN0aW9uIFByb3h5XTo6OmRiXG4gICAgUG9zdGdyZVNRTFsoUG9zdGdyZVNRTCBEQildOjo6ZGJcbiAgICBOZXh0QXV0aFtOZXh0QXV0aC5qcyB2NSBTZWN1cml0eV06OjpkYlxuICAgIE9wZW5BSVtPcGVuQUkgR1BULTRvIEFQSV06OjpleHRlcm5hbFxuICAgIEV4cG9ydFN1aXRlW0hUTUwtdG8tSW1hZ2UgLyBqc1BERiAvIE1lcm1haWQgRXhwb3J0ZXJdOjo6ZXh0ZXJuYWxcblxuICAgIFVzZXIgLS0+fEludGVyYWN0c3wgQ2FudmFzXG4gICAgQ2FudmFzIDwtLT58U3luYyBTdGF0ZXwgWnVzdGFuZFN0b3JlXG4gICAgWnVzdGFuZFN0b3JlIC0tPnxQb3NpdGlvbmluZ3wgQXV0b0xheW91dFxuICAgIFp1c3RhbmRTdG9yZSAtLT58Tm9kZS9FZGdlIFN0YXR1c3wgU2ltRW5naW5lXG4gICAgWnVzdGFuZFN0b3JlIC0tPnxSZXNvdXJjZSBDb25maWd8IENvc3RFc3RpbWF0b3JcbiAgICBadXN0YW5kU3RvcmUgLS0+fFN5c3RlbSBDb250ZXh0fCBBSUVuZ2luZVxuICAgIEFJRW5naW5lIDwtLT58R2VuZXJhdGUgLyBDaGF0fCBPcGVuQUlcbiAgICBadXN0YW5kU3RvcmUgLS0+fEF1dGhlbnRpY2F0aW9uIC8gSldUfCBOZXh0QXV0aFxuICAgIFp1c3RhbmRTdG9yZSA8LS0+fExvY2FsL1JlbW90ZSBTeW5jfCBQcmlzbWFQcm94eVxuICAgIFByaXNtYVByb3h5IDwtLT58RmFsbGJhY2sgTW9ja2luZyAvIFRhYmxlc3wgUG9zdGdyZVNRTFxuICAgIENhbnZhcyAtLT58Q2FwdHVyZSB2aWV3cG9ydHwgRXhwb3J0U3VpdGUiLCJtZXJtYWlkIjp7InRoZW1lIjoiZGFyayJ9fQ==)
 
-    %% Elements
-    User[Browser Client / UI]:::client
-    Canvas[React Flow Workspace]:::client
-    ZustandStore[(Zustand State Store)]:::store
-    AutoLayout[Dagre Auto-Layout Hook]:::engine
-    SimEngine[Traffic & Chaos Simulation]:::engine
-    CostEstimator[AWS/GCP/Azure Cost Evaluator]:::engine
-    AIEngine[AI Copilot & Agents Engine]:::engine
-    PrismaProxy[Prisma v7 Connection Proxy]:::db
-    PostgreSQL[(PostgreSQL DB)]:::db
-    NextAuth[NextAuth.js v5 Security]:::db
-    OpenAI[OpenAI GPT-4o API]:::external
-    ExportSuite[HTML-to-Image / jsPDF / Mermaid Exporter]:::external
-
-    %% Connections
-    User -->|Interacts| Canvas
-    Canvas <-->|Sync State| ZustandStore
-    ZustandStore -->|Positioning| AutoLayout
-    ZustandStore -->|Node/Edge Status| SimEngine
-    ZustandStore -->|Resource Config| CostEstimator
-    ZustandStore -->|System Context| AIEngine
-    AIEngine <-->|Generate / Chat| OpenAI
-    ZustandStore -->|Authentication / JWT| NextAuth
-    ZustandStore <-->|Local/Remote Sync| PrismaProxy
-    PrismaProxy <-->|Fallback Mocking / Tables| PostgreSQL
-    Canvas -->|Capture viewport| ExportSuite
-```
 
 ---
 
